@@ -9,18 +9,6 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
 
-/**
- * Entry point for the Dart/Flutter semantic renamer.
- *
- * <p>Usage:
- * <pre>
- *   dart-renamer --project &lt;path&gt; --prefix &lt;prefix&gt; [--style &lt;style&gt;] [--dry-run]
- * </pre>
- *
- * <h3>Original bug fixed</h3>
- * {@code main} was package-private. Java requires the entry point to be
- * {@code public static void main(String[])}.
- */
 public class Main {
 
     public static void main(String... args) {
@@ -54,7 +42,6 @@ public class Main {
         Path root = fs.getLocation().orElseThrow(
                 () -> new IllegalStateException("getLocation() returned empty after checkLocation() passed."));
 
-        // ── 3. Scan workspace ───────────────────────────────────────────────
         WorkspaceScanner scanner = new WorkspaceScanner(root);
 
         WorkspaceScanner.ScanResult scanResult;
@@ -83,7 +70,6 @@ public class Main {
             return;
         }
 
-        // ── 4. Hand off to LSP rename orchestrator (Phase 2) ───────────────
         System.out.printf("[renamer] Handing %d file(s) to the LSP rename engine...%n",
                 sourceFiles.size());
 

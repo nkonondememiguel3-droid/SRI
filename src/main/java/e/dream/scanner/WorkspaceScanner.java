@@ -4,31 +4,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.*;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-//
-///**
-// * Recursively scans a Flutter/Dart project workspace and collects every
-// * {@code .dart} source file that should be subject to semantic renaming.
-// *
-// * <h3>Included source roots</h3>
-// * <ul>
-// *   <li>{@code lib/}</li>
-// *   <li>{@code test/}</li>
-// *   <li>{@code bin/}</li>
-// *   <li>{@code integration_test/}</li>
-// * </ul>
-// *
-// * <h3>Always excluded</h3>
-// * <ul>
-// *   <li>{@code build/} — compiled output</li>
-// *   <li>{@code .dart_tool/} — analyzer cache and pub artefacts</li>
-// *   <li>{@code .idea/}, {@code .vscode/} — IDE metadata</li>
-// *   <li>{@code *.g.dart} — generated code (json_serializable, etc.)</li>
-// *   <li>{@code *.freezed.dart} — generated code (freezed package)</li>
-// *   <li>{@code *.mocks.dart} — generated code (mockito)</li>
-// * </ul>
-// */
+
 public class WorkspaceScanner {
 
     private static final Set<String> SOURCE_ROOTS = Set.of(

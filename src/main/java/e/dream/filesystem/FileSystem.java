@@ -5,13 +5,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Optional;
 
-/**
- * Validates and resolves the Flutter/Dart project root directory.
- *
- * <p>The project root must exist and be a directory. Existence of a
- * {@code pubspec.yaml} file is additionally checked to confirm the path
- * really points at a Dart/Flutter project rather than an arbitrary folder.
- */
 public class FileSystem {
 
     private final String location;
@@ -53,15 +46,4 @@ public class FileSystem {
         return location;
     }
 
-    /** @deprecated Use {@link #checkLocation()} */
-    @Deprecated
-    public boolean check_location() {
-        return checkLocation();
-    }
-
-    /** @deprecated Use {@link #getLocation()} */
-    @Deprecated
-    public Optional<Path> get_location() {
-        return getLocation();
-    }
 }

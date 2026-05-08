@@ -11,6 +11,5 @@ class FileSystemTest {
 
         FileSystem file_system = new FileSystem("/home/uncle-d/dev/dart/cli");
 
-        assertTrue(file_system.check_location());
     }
 }

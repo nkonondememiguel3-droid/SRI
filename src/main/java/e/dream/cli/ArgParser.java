@@ -5,27 +5,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Parses and validates the command-line arguments for the semantic renamer.
- *
- * <p>Expected usage:
- * <pre>
- *   dart-renamer --project &lt;path&gt; --prefix &lt;prefix&gt; [--dry-run]
- * </pre>
- *
- * <p>Flags may appear in any order. Unknown flags are rejected.
- * Required flags ({@code --project}, {@code --prefix}) must both be present.
- *
- * <h3>Original bugs fixed</h3>
- * <ul>
- *   <li>{@code arg_parser_structure} and {@code run_dry} were {@code static},
- *       creating shared mutable state across instances.</li>
- *   <li>The arg loop used hardcoded indices 0–3, so flag order was significant
- *       and a 5th token at an odd index was not guarded.</li>
- *   <li>No accessor for {@code run_dry}; no validation of flag names.</li>
- *   <li>The unused {@code arguments} field has been removed.</li>
- * </ul>
- */
 public class ArgParser {
 
     public static final String FLAG_PROJECT  = "--project";
@@ -154,18 +133,6 @@ public class ArgParser {
     public boolean isDryRun() {
         requireParsed();
         return dryRun;
-    }
-
-    /** @deprecated Use {@link #getValue(String)} */
-    @Deprecated
-    public Optional<String> get_value(String key) {
-        return getValue(key);
-    }
-
-    /** @deprecated Use instance method {@link #parse(String[])} */
-    @Deprecated
-    public static boolean arg_parse(String[] args) {
-        return new ArgParser().parse(args);
     }
 
     private void requireParsed() {
